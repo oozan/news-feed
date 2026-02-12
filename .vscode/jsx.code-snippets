@@ -1,0 +1,51 @@
+{
+  "component": {
+    "prefix": "component",
+    "body": [
+      "import clsx from \"clsx\"",
+      "",
+      "interface ${1}Props {",
+      "  className?: string;",
+      "  ${2}",
+      "}",
+      "",
+      "export const ${1:${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}${2}} = ({ className = '', ${5} }: ${1}Props) => {",
+      "",
+      "  return (",
+      "    <div className={clsx('', {[className]: true})}>${1}</div>",
+      "  );",
+      "};",
+      ""
+    ],
+  },
+  "sub component": {
+    "prefix": "subcomponent",
+    "body": [
+      "interface ${1}Props {",
+      "  className?: string;",
+      "  ${3}",
+      "}",
+      "",
+      "export const ${1:${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}${2}} = ({ className = '', ${5} }: ${1}Props) => {",
+      "",
+      "  return (",
+      "    <div className={clsx('', {[className]: true})}>${1}</div>",
+      "  );",
+      "};",
+      ""
+    ]
+  },
+  "cypress boilerplate": {
+    "prefix": "cyplate",
+    "body": [
+      "import { ${TM_FILENAME_BASE/(.+)(\\.spec$)/${1:/pascalcase}\/g} } from './${TM_FILENAME_BASE/(.+)(\\.spec$)/$1/g}';",
+      "",
+      "describe('<${TM_FILENAME_BASE/(.+)(\\.spec$)/${1:/pascalcase}\/g}> tests', () => {",
+      "  it('should render in default state', () => {",
+      "    cy.mount(<${TM_FILENAME_BASE/(.+)(\\.spec$)/${1:/pascalcase}\/g} />);",
+      "    cy.getByTestId('').should('exist');",
+      "  });",
+      "});"
+    ],
+  }
+}

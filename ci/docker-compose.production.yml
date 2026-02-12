@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  news-feed-production:
+    container_name: news-feed-production
+    env_file: .env.production
+    build:
+      context: ..
+      dockerfile: ./ci/Dockerfile
+    ports:
+      - 3000:3000
+
+  gotenberg:
+    container_name: gotenberg
+    image: gotenberg/gotenberg:7

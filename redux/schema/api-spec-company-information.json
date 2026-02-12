@@ -1,0 +1,100 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/crmcompanies/{country}/{id}": {
+      "get": {
+        "operationId": "CrmCompaniesController_getCompanyData",
+        "parameters": [
+          {
+            "name": "country",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string", "enum": ["FI", "DK", "NO", "SE"] }
+          },
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": { "data": { "type": "object", "$ref": "#/components/schemas/AccountorCompanyDto" } }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/crmcompanies/{country}": {
+      "get": {
+        "operationId": "CrmCompaniesController_getCompanies",
+        "parameters": [
+          {
+            "name": "country",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string", "enum": ["FI", "DK", "NO", "SE"] }
+          },
+          { "name": "name", "required": true, "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/AccountorCompanyDto" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "news-feed Company Information API",
+    "description": "Reads company data from various CRM systems and abstracts the country-specific differences.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "AccountorCompanyDto": {
+        "type": "object",
+        "properties": {
+          "country": { "type": "string" },
+          "businessId": { "type": "string" },
+          "sandraId": { "type": "string" },
+          "name": { "type": "string" }
+        },
+        "required": ["country", "businessId", "sandraId", "name"]
+      },
+      "PortalResponseDto": {
+        "type": "object",
+        "properties": {
+          "hasErrors": { "type": "boolean" },
+          "timeStamp": { "type": "string" },
+          "error": { "type": "string" }
+        },
+        "required": ["hasErrors", "timeStamp"]
+      }
+    }
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": { "operationId": "AppController_getOk", "parameters": [], "responses": { "200": { "description": "" } } }
+    },
+    "/organizations": {
+      "get": {
+        "operationId": "OrganizationsController_getOrganizations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/PortalOrganizationDto" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "OrganizationsController_createOrganization",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreatePortalOrganizationDto" } }
+          }
+        },
+        "responses": { "201": { "description": "" } }
+      }
+    },
+    "/organizations/{id}": {
+      "get": {
+        "operationId": "OrganizationsController_getOrganization",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "object", "$ref": "#/components/schemas/PortalOrganizationDto" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/organizations/{id}/users": {
+      "get": {
+        "operationId": "OrganizationsController_getOrganizationUsers",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/PortalUserDto" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "operationId": "UsersController_getUser",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    { "properties": { "data": { "type": "object", "$ref": "#/components/schemas/PortalUserDto" } } }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "UsersController_patchUser",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdatePortalUserDto" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    { "properties": { "data": { "type": "object", "$ref": "#/components/schemas/PortalUserDto" } } }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "post": {
+        "operationId": "UsersController_createUser",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreatePortalUserDto" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    { "properties": { "data": { "type": "object", "$ref": "#/components/schemas/PortalUserDto" } } }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{id}/organizations": {
+      "get": {
+        "operationId": "UsersController_getOrganizationsForUser",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/PortalOrganizationDto" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{id}/roles": {
+      "get": {
+        "operationId": "UsersController_getUserCurrentRoles",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "description": "User id", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/PortalRoleResponseDto" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "UsersController_setUserRoles",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "description": "User id", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PortalSetRolesDto" } } }
+        },
+        "responses": { "200": { "description": "" } }
+      }
+    }
+  },
+  "info": {
+    "title": "User management microservice",
+    "description": "Provides CIAM APIs for the portal UI",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [{ "name": "User management", "description": "" }],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "CreatePortalOrganizationDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "sandraId": { "type": "string" },
+          "country": { "type": "string" },
+          "businessId": { "type": "string" }
+        },
+        "required": ["name", "sandraId", "country", "businessId"]
+      },
+      "UpdatePortalUserPasswordDto": {
+        "type": "object",
+        "properties": { "connection": { "type": "string" }, "password": { "type": "string" } },
+        "required": ["connection", "password"]
+      },
+      "UpdatePortalUserDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "givenName": { "type": "string" },
+          "familyName": { "type": "string" },
+          "language": { "type": "string" },
+          "passwordUpdate": { "$ref": "#/components/schemas/UpdatePortalUserPasswordDto" }
+        },
+        "required": ["name", "givenName", "familyName", "language"]
+      },
+      "CreatePortalUserDto": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string" },
+          "name": { "type": "string" },
+          "givenName": { "type": "string" },
+          "familyName": { "type": "string" },
+          "language": { "type": "string" }
+        },
+        "required": ["email", "name", "givenName", "familyName", "language"]
+      },
+      "PortalSetRolesDto": {
+        "type": "object",
+        "properties": {
+          "currentPermissions": {
+            "description": "Active permission set.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["currentPermissions"]
+      },
+      "PortalResponseDto": {
+        "type": "object",
+        "properties": {
+          "hasErrors": { "type": "boolean" },
+          "timeStamp": { "type": "string" },
+          "error": { "type": "string" }
+        },
+        "required": ["hasErrors", "timeStamp"]
+      },
+      "PortalOrganizationDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "auth0Id": { "type": "string" },
+          "sandraId": { "type": "string" },
+          "country": { "type": "string" },
+          "businessId": { "type": "string" }
+        },
+        "required": ["id", "name", "auth0Id", "sandraId", "country", "businessId"]
+      },
+      "PortalUserDto": {
+        "type": "object",
+        "properties": {
+          "userId": { "type": "string" },
+          "email": { "type": "string" },
+          "name": { "type": "string" },
+          "givenName": { "type": "string" },
+          "familyName": { "type": "string" },
+          "language": { "type": "string" },
+          "identities": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["userId", "email", "name", "givenName", "familyName", "language", "identities"]
+      },
+      "PortalRoleResponseDto": {
+        "type": "object",
+        "properties": {
+          "portalFunction": { "type": "string", "description": "Portal function area." },
+          "allPermissions": {
+            "description": "Permissions (actions) available for the portal function.",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "scopes": {
+            "description": "Scopes available for the portal function.",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "currentPermissions": {
+            "description": "Active permission set.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["portalFunction", "allPermissions", "scopes", "currentPermissions"]
+      }
+    }
+  }
+}

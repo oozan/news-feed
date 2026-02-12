@@ -1,0 +1,8 @@
+Dockerfile.deploy
+Dockerfile.dev
+bitbucket-pipelines.yml
+.dockerignore
+node_modules
+npm-debug.log
+dist
+.next

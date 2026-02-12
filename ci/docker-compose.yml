@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  news-feed-development:
+    container_name: news-feed-development
+    image: node:18-alpine
+    env_file: .env
+    volumes:
+      - ../:/app
+    ports:
+      - 3000:3000
+    working_dir: /app
+    command: sh -c "npm i && npm run dev"
+
+  gotenberg:
+    container_name: gotenberg
+    image: gotenberg/gotenberg:7

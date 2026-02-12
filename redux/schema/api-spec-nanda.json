@@ -1,0 +1,223 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/nanda-api/version": {
+      "get": {
+        "operationId": "ApiVersionContoller_getHello",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "x_api_key": ["x_api_key"] }]
+      }
+    },
+    "/public/v1/news-and-announcements/v1/nanda/delete/{id}": {
+      "delete": {
+        "operationId": "Nanda_deleteNanda",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Portal Public Version 1"],
+        "security": [{ "x-api-key": ["x-api-key"] }]
+      }
+    },
+    "/public/v1/news-and-announcements/persist-importance": {
+      "put": {
+        "operationId": "Nanda_changeImportance",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "array", "items": { "$ref": "#/components/schemas/ImportantFlagDto" } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Change \"important\" flag of one or many N&A for user" } },
+        "tags": ["Portal Public Version 1"],
+        "security": [{ "x-api-key": ["x-api-key"] }]
+      }
+    },
+    "/public/v1/news-and-announcements/persist-visibility": {
+      "put": {
+        "operationId": "Nanda_changeVisibility",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "array", "items": { "$ref": "#/components/schemas/HiddenFlagDto" } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Make one or many N&A hidden/visible for user" } },
+        "tags": ["Portal Public Version 1"],
+        "security": [{ "x-api-key": ["x-api-key"] }]
+      }
+    },
+    "/public/v1/news-and-announcements": {
+      "get": {
+        "operationId": "Nanda_getAll",
+        "parameters": [
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "description": "Find by country",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Find by category",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "department",
+            "required": false,
+            "in": "query",
+            "description": "Find by department",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "tags_id",
+            "required": false,
+            "in": "query",
+            "description": "Define the tag id before finding each of the tag values given below",
+            "examples": {
+              "a": { "summary": "0", "description": "0 is used to find the language tags" },
+              "b": { "summary": "1", "description": "1 is used to find the category tags", "value": 1 },
+              "c": { "summary": "2", "description": "2 is used to find the country tags", "value": 2 },
+              "d": { "summary": "3", "description": "3 is used to find the department tags", "value": 3 }
+            },
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "Find by tags",
+            "allowEmptyValue": false,
+            "examples": {
+              "a": {
+                "summary": "Language: Finnish",
+                "description": "Find by tags with a value of the language: Finnish"
+              },
+              "b": {
+                "summary": "Language: Norwegian",
+                "description": "Find by tags with a value of the language: Norwegian",
+                "value": "NO"
+              },
+              "c": { "summary": "Category: News", "description": "Find by tags with a value of the category: News" },
+              "d": {
+                "summary": "Category: Announcement",
+                "description": "Find by tags with a value of the category: Announcement"
+              },
+              "e": {
+                "summary": "Country: Finland",
+                "description": "Find by tags with a value of the country: Finland"
+              },
+              "f": { "summary": "Country: Norway", "description": "Find by tags with a value of the country: Norway" },
+              "g": {
+                "summary": "Department: Accounting",
+                "description": "Find by tags with a value of the department: Accounting"
+              },
+              "h": {
+                "summary": "Department: Finance",
+                "description": "Find by tags with a value of the department: Finance"
+              }
+            },
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gets all the news and announcements data/entities",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/ArticleDto" } }
+              }
+            }
+          }
+        },
+        "tags": ["Portal Public Version 1"],
+        "security": [{ "x-api-key": ["x-api-key"] }]
+      }
+    },
+    "/public/v1/news-and-announcements/{id}": {
+      "get": {
+        "operationId": "Nanda_findById",
+        "parameters": [{ "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/ArticleDto" } }
+              }
+            }
+          }
+        },
+        "tags": ["Portal Public Version 1"],
+        "security": [{ "x-api-key": ["x-api-key"] }]
+      }
+    }
+  },
+  "info": {
+    "title": "news-feed News and Announcements API",
+    "description": "API for handling news and accouncements",
+    "version": "0.1",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "x-api-key": { "type": "apiKey", "in": "header", "name": "x-api-key", "description": "Enter your API key" }
+    },
+    "schemas": {
+      "ImportantFlagDto": {
+        "type": "object",
+        "properties": { "id": { "type": "string" }, "important": { "type": "boolean" } },
+        "required": ["id", "important"]
+      },
+      "HiddenFlagDto": {
+        "type": "object",
+        "properties": { "id": { "type": "string" }, "seen": { "type": "boolean" } },
+        "required": ["id", "seen"]
+      },
+      "MetaData": {
+        "type": "object",
+        "properties": {
+          "language": { "type": "string" },
+          "type": { "type": "string", "enum": ["news", "announcement"] },
+          "country": { "type": "string" },
+          "department": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["language", "type", "country", "department", "tags"]
+      },
+      "Content": {
+        "type": "object",
+        "properties": { "summary": { "type": "string" }, "body": { "type": "string" } },
+        "required": ["summary", "body"]
+      },
+      "Flags": {
+        "type": "object",
+        "properties": { "id": { "type": "string" }, "seen": { "type": "boolean" }, "important": { "type": "boolean" } },
+        "required": ["id", "seen", "important"]
+      },
+      "ArticleDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "created_at": { "type": "string" },
+          "image_url": { "type": "string" },
+          "metadata": { "$ref": "#/components/schemas/MetaData" },
+          "content": { "$ref": "#/components/schemas/Content" },
+          "flags": { "$ref": "#/components/schemas/Flags" }
+        },
+        "required": ["id", "title", "created_at", "image_url", "metadata", "content", "flags"]
+      }
+    }
+  }
+}

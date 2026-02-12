@@ -1,0 +1,204 @@
+{
+  "common": {
+    "welcome": "Tervetuloa",
+    "edit": "Edit",
+    "email": "Sähköposti",
+    "language": "Language",
+    "dateFormat": "Date format",
+    "password": "Password",
+    "upload": "Upload",
+    "login": "Log in",
+    "signOut": "Sign out",
+    "back": "Back",
+    "readMore": "Read more",
+    "loading": "Loading",
+    "description": "Description",
+    "delete": "Delete",
+    "status": "Status",
+    "version": "Version",
+    "cancel": "Cancel",
+    "year": "Year",
+    "category": "Category",
+    "breadcrumb": "Breadcrumb",
+    "resume": "Resume",
+    "page": "Page",
+    "previous": "Previous",
+    "next": "Next",
+    "openDialog": "Open dialog",
+    "closeDialog": "Close dialog",
+    "closeDrawer": "Close drawer",
+    "update": "Update",
+    "of": "of",
+    "errors": {
+      "required": "This field is required",
+      "somethingWentWrong": "Something went wrong. Please try again later.",
+      "noData": "No data has been found.",
+      "failedToFetch": "Failed to fetch data",
+      "userExists": "User already exists"
+    },
+    "unit": {
+      "megabyte": "MB",
+      "kilobyte": "KB",
+      "byte": "B",
+      "gigabyte": "GB"
+    },
+    "toast": {
+      "close": "Close toast message"
+    }
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "messages": "Messages",
+    "documents": "Documents",
+    "organization": "Organization",
+    "nanda": {
+      "long": "News Feed",
+      "short": "News"
+    },
+    "more": "More"
+  },
+  "errorPage": {
+    "titles": {
+      "403": "403 - Page forbidden",
+      "404": "404 - Page not found",
+      "500": "500 - Server-side error occurred"
+    },
+    "goBackCta": "Go to dashboard"
+  },
+  "loginPage": {
+    "title": "Login to news-feed"
+  },
+  "dashboard": {
+    "title": "Dashboard"
+  },
+  "messages": {
+    "title": "Messages",
+    "newMessage": "New message",
+    "inbox": "Inbox"
+  },
+  "nanda": {
+    "backToNews": "Back to news",
+    "publishedOn": "Published on",
+    "form": {
+      "keyword": "Keyword",
+      "searchKeyword": "Search Keyword",
+      "period": "Period",
+      "search": "Search",
+      "fromDate": "From date",
+      "toDate": "To date"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "allDepartments": "All departments",
+    "departments": "Departments",
+    "department": "Department",
+    "departmentNameNotFound": "Department name not found",
+    "uploadedBy": "Uploaded by",
+    "dropFilesOrBrowse": "Drop your files here or browse",
+    "maximumFileSize": "Maximum file size",
+    "download": "Download",
+    "preview": "Preview",
+    "period": "Period",
+    "metadata": "Metadata",
+    "upload": "File upload",
+    "uploadingFile": "Uploading file",
+    "uploadSuccess": "Upload was successful",
+    "selectDepartment": "Select department",
+    "viewMetadataOf": "View metadata of",
+    "dialog": {
+      "title": "Existing upload process active",
+      "description": "An existing upload process is active in the background. Do you want to resume it or start new one? Any changes made will be lost when starting new process.",
+      "startNew": "Start new"
+    },
+    "cancelDialog": {
+      "title": "Upload in progress!",
+      "description": "Click \"Ok\" to proceed with the upload",
+      "ok": "Ok",
+      "cancel": "Cancel upload"
+    },
+    "filePreviewFail": "Failed to generate file preview. Please try again later.",
+    "status": {
+      "new": "New",
+      "updated": "Updated"
+    },
+    "startProcess": "Start upload process",
+    "closeProcess": "Close process",
+    "fileListing": {
+      "uploads": "Files uploaded",
+      "selectFiles": "Select files",
+      "selectFile": "Select file",
+      "fileName": "File name",
+      "fileType": "File type",
+      "departmentName": "Department name",
+      "uploadedOn": "Uploaded on",
+      "actions": "Actions",
+      "actionsOfFile": "Actions of file"
+    },
+    "confirmUpload": "Confirm upload",
+    "error": {
+      "existingFileUploadProcess": "File {{name}} already exists",
+      "uploadFailed": "Uploading of file {{name}} failed"
+    }
+  },
+  "userProfile": {
+    "userProfile": "User profile",
+    "fullName": "Full name",
+    "givenName": "Given name",
+    "familyName": "Family name",
+    "personalInformation": "My Personal Information",
+    "personalInformationDescription": "Personal Information of the employees part of the Organisation",
+    "loginInformation": "Login Information",
+    "profileImage": "Profile image",
+    "profileOf": "Profile of",
+    "myOrganization": "My organization",
+    "organization": "Organization",
+    "myAccount": "My account",
+    "companyName": "Company name",
+    "businessID": "Business ID",
+    "vatNumber": "EU VAT number (VIES)",
+    "postalAddress": "Postal address",
+    "legalForm": "Legal form",
+    "homeMunicipality": "Home municipality",
+    "registrationsInForce": "Registrations in force",
+    "contactDetails": "Contact detail",
+    "changePassword": "Change password",
+    "editPersonalInformation": "Edit personal information",
+    "saveChanges": "Save changes",
+    "providerNotSupported": "Your user profile is managed outside the portal",
+    "permissionScopes": "Permission scopes",
+    "permission": "Permission",
+    "userPermissions": "User permissions"
+   },
+   "fileUpload": {
+    "desktop": "Desktop",
+    "cloud": "Cloud",
+    "documents": "Documents"
+   },
+  "organizationSelector": {
+    "organizationSelector": "Organization selector",
+    "organizationId": "Organization ID",
+    "goToOrganization": "Go to organization"
+  },
+  "organization": {
+    "title": "Organization",
+    "employeeInformation": "Employee Information",
+    "employeePermissions": "Permissions",
+    "setPermissions": "Set permissions",
+    "employeeForm": {
+      "fullName": "Full name",
+      "address": "Address",
+      "country": "Country",
+      "mobile": "Mobile",
+      "gender": {
+        "label": "Gender",
+        "female": "Female",
+        "male": "Male",
+        "wishNotToSpecify": "Wish not to specify"
+      },
+      "addEmployee": "Add employee",
+      "updateEmployee": "Update employee",
+      "cancel": "Cancel"
+    }
+  }
+}

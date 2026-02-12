@@ -1,0 +1,334 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/upload-process/open": {
+      "post": {
+        "operationId": "Documents_createProcess",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserMetadataDto" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "object", "$ref": "#/components/schemas/CreateProcessResponse" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "Documents_findProcess",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": { "data": { "type": "object", "$ref": "#/components/schemas/GetProcessResponse" } }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload-process/{processId}/complete": {
+      "put": {
+        "operationId": "Documents_completeProcess",
+        "parameters": [{ "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": { "204": { "description": "" } }
+      }
+    },
+    "/upload-process/{processId}/cancel": {
+      "put": {
+        "operationId": "Documents_cancelProcess",
+        "parameters": [{ "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": { "204": { "description": "" } }
+      }
+    },
+    "/upload-process/{processId}/file": {
+      "post": {
+        "operationId": "Documents_uploadFile",
+        "parameters": [{ "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": { "type": "object", "properties": { "file": { "type": "string", "format": "binary" } } }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": { "data": { "type": "object", "$ref": "#/components/schemas/UploadFileResponse" } }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload-process/{processId}/file/{fileId}": {
+      "get": {
+        "operationId": "Documents_getUploadedFileMetadata",
+        "parameters": [
+          { "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } },
+          { "name": "fileId", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "object", "$ref": "#/components/schemas/FileMetadataResponse" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Documents_deleteFileUploadProcess",
+        "parameters": [
+          { "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } },
+          { "name": "fileId", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "" } }
+      }
+    },
+    "/upload-process/{processId}/files": {
+      "get": {
+        "operationId": "Documents_getFilesFromUploadProcess",
+        "parameters": [{ "name": "processId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/FileMetadataResponse" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/file/{fileId}": {
+      "get": {
+        "operationId": "Documents_downloadFileMetadata",
+        "parameters": [{ "name": "fileId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "object", "$ref": "#/components/schemas/FileMetadataResponse" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/file/{fileId}/download": {
+      "get": {
+        "operationId": "Documents_downloadFile",
+        "parameters": [{ "name": "fileId", "required": true, "in": "path", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "Downloads the specified file",
+            "content": { "application/octet-stream": { "schema": { "type": "string", "format": "binary" } } }
+          }
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "operationId": "Documents_getAllUserAccessibleFilesMetadata",
+        "parameters": [{ "name": "directory", "required": true, "in": "query", "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    { "$ref": "#/components/schemas/PortalResponseDto" },
+                    {
+                      "properties": {
+                        "data": { "type": "array", "items": { "$ref": "#/components/schemas/FileMetadataResponse" } }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "news-feed Documents API",
+    "description": "API for handling documents",
+    "version": "0.1",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    { "url": "http://localhost:4001/", "description": "local development" },
+    {
+      "url": "https://api.example.com",
+      "description": "temporary direct backend access"
+    },
+    { "url": "https://apim-microservices-porthos-stg.azure-api.net/documents", "description": "staging API gateway" }
+  ],
+  "components": {
+    "schemas": {
+      "UserMetadataDto": {
+        "type": "object",
+        "properties": {
+          "documentType": { "type": "string" },
+          "category": { "type": "string" },
+          "department": { "type": "string" },
+          "year": { "type": "string" },
+          "period": { "type": "string" },
+          "message": { "type": "string", "nullable": true }
+        },
+        "required": ["documentType", "category", "department", "year", "period", "message"]
+      },
+      "PortalResponseDto": {
+        "type": "object",
+        "properties": {
+          "hasErrors": { "type": "boolean" },
+          "timeStamp": { "type": "string" },
+          "data": { "type": "object" },
+          "error": { "type": "string" }
+        },
+        "required": ["hasErrors", "timeStamp", "data"]
+      },
+      "CreateProcessResponse": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] },
+      "FileMetadataResponse": {
+        "type": "object",
+        "properties": {
+          "ticketId": { "type": "object", "nullable": true },
+          "id": { "type": "string" },
+          "version": { "type": "number" },
+          "fileName": { "type": "string" },
+          "fileSize": { "type": "number" },
+          "fileMimeType": { "type": "string" },
+          "fileDatetimeCreated": { "format": "date-time", "type": "string" },
+          "fileDatetimeLastModified": { "format": "date-time", "type": "string" },
+          "uploadedByUser": { "type": "string" },
+          "lastModifiedByUser": { "type": "string" },
+          "documentType": { "type": "string" },
+          "year": { "type": "string" },
+          "period": { "type": "string" },
+          "documentCategory": { "type": "string" },
+          "permissions": { "type": "string" },
+          "organizationId": { "type": "string" },
+          "clientId": { "type": "string" },
+          "department": { "type": "string" },
+          "state": { "type": "string" }
+        },
+        "required": [
+          "ticketId",
+          "id",
+          "version",
+          "fileName",
+          "fileSize",
+          "fileMimeType",
+          "fileDatetimeCreated",
+          "fileDatetimeLastModified",
+          "uploadedByUser",
+          "lastModifiedByUser",
+          "documentType",
+          "year",
+          "period",
+          "documentCategory",
+          "permissions",
+          "organizationId",
+          "clientId",
+          "department",
+          "state"
+        ]
+      },
+      "GetProcessResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "documentType": { "type": "string" },
+          "category": { "type": "string" },
+          "department": { "type": "string" },
+          "year": { "type": "string" },
+          "period": { "type": "string" },
+          "message": { "type": "string", "nullable": true }
+        },
+        "required": ["id", "documentType", "category", "department", "year", "period", "message"]
+      },
+      "UploadFileResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The fileId for the created file or the existing updated file." },
+          "fileUpdated": {
+            "type": "boolean",
+            "description": "Indicates whether the uploaded file was interpreted as a new version of an existing file"
+          }
+        },
+        "required": ["id", "fileUpdated"]
+      }
+    }
+  }
+}

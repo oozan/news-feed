@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  news-feed-validation-lint:
+    container_name: news-feed-validation-lint
+    image: cypress/base:18.6.0
+    volumes:
+      - ../:/app
+    working_dir: /app
+    entrypoint: ''
+    command: sh -c "npm ci && npm run lint"
+  news-feed-validation-test:
+    container_name: news-feed-validation-test
+    image: cypress/base:18.6.0
+    volumes:
+      - ../:/app
+    working_dir: /app
+    entrypoint: ''
+    command: sh -c "npm ci && npm test"
